@@ -14,8 +14,9 @@ for patient in patients:
 | Python in C++ database | 136 seconds | 3.9 GB |  4.6 GB| 
 | Python in pickle database  | 69 seconds | 5.8 GB | 5.5 GB | 
 
+# Code for each result
 
-# C++ in memory code
+## C++ in memory
 
 ```c++
 #include "absl/container/flat_hash_map.h"
@@ -44,7 +45,7 @@ int main() {
 
 ```
 
-# Python in memory
+## Python in memory
 
 ```python
 import piton.datasets
@@ -77,7 +78,7 @@ end = time.time()
 print(end - start)
 ```
 
-# Python in C++ database
+## Python in C++ database
 
 ```python
 
@@ -96,7 +97,7 @@ for patient in data:
 ```
 
 
-# Python in pickle database
+## Python in pickle database
 
 ```python
 import constdb

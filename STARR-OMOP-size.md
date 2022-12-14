@@ -1,5 +1,7 @@
 Size of full STARR OMOP dump for `som-rit-phi-starr-prod.starr_omop_cdm5_deid_2022_12_03` (as .csv.gz's)
 
+Note: To generate this, `cd` into the parent directory of your STARR OMOP dump and run `du -h . | sort -rh`
+
 **Size (.csv.gz)**|**Table**
 :-----:|:-----:
 386G|Total (all tables)

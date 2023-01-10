@@ -1,0 +1,19 @@
+Version 2:
+- First functional version
+- /local-scratch/nigam/projects/ethanid/som-rit-phi-starr-prod.starr_omop_cdm5_deid_2022_09_05_extract2
+
+Version 3:
+- The visit_detail table is now being processed so inpatient transfers between units are now added as events. All our existing code will automatically use transfers as features for learning and we can now use transfers in labeling functions
+- Metadata is now being stored in the database. This means visit end dates, visit_ids, clarity_tables, omop_tables, etc, etc are now being persisted. Previously those were dropped during the ETL process.
+- Events way before birth (1 month prior to birth) are now being dropped due to being from ETL errors. We are dropping 50,790 events with this new filter (which is a tiny tiny fraction of our whole number of events).
+- Every database now has a unique id generated during the extraction process. This will help avoid bugs where people mix extract versions.
+- I optimized our database serialization logic, reducing the size of our database by 4% (which should also improve the speed by about 4% (note that it's 4% even with the additional visit_detail info, the actual optimization is somewhere around 7-8% or so)
+
+Version 4:
+- Ontology structure is now retained for flowsheet values. The parent a flowsheet code is now the flowsheet form. This way you can better track which flowsheet values come from which form
+- Units are now saved for all codes with values. e.units contains the units for an event. Note that both string and numeric codes can come with units attached.
+
+
+Version 5:
+- source_code field (which contains the source clarity codes) added
+- /local-scratch/nigam/projects/ethanid/som-rit-phi-starr-prod.starr_omop_cdm5_deid_2022_09_05_extract_v5

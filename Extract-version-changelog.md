@@ -10,7 +10,7 @@ Version 3:
 - I optimized our database serialization logic, reducing the size of our database by 4% (which should also improve the speed by about 4% (note that it's 4% even with the additional visit_detail info, the actual optimization is somewhere around 7-8% or so)
 
 Version 4:
-- Ontology structure is now retained for flowsheet values. The parent a flowsheet code is now the flowsheet form. This way you can better track which flowsheet values come from which form
+- Ontology structure is now retained for flowsheet values. The parent of flowsheet code is now the flowsheet form. This way you can better track which flowsheet values come from which form
 - Units are now saved for all codes with values. e.units contains the units for an event. Note that both string and numeric codes can come with units attached.
 
 

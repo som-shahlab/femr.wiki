@@ -21,7 +21,7 @@
 * Vocab size = 50265
 * Avg tokenized note length on all 159M Stanford notes: **XXXX** tokens
 
-## ClinicalBERT tokenizer, trained from scratch on Stanford notes
+## Clinical-LongFormer tokenizer, trained from scratch on Stanford notes
 * Algorithm: Byte Pair Encoding
 * Training data: All 159M Stanford notes in STARR-OMOP
 * Location: `/local-scratch/nigam/projects/clmbr_text_assets/models/refit_Clinical-Longformer/`

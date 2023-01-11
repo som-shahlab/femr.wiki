@@ -12,5 +12,7 @@ Tokenizer trained from scratch on Stanford notes
 * Vocab size = 28996
 * Avg tokenized note length on all 159M Stanford notes: 479 tokens
 
+
 Total number of Stanford notes: ** 159,558,363**
+
 Source: **som-rit-phi-starr-prod.starr_omop_cdm5_deid_2022_12_03**

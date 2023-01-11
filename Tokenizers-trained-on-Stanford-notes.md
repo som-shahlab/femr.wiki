@@ -5,7 +5,7 @@
 * Vocab size = 28996
 * Avg tokenized note length on all 159M Stanford notes: 587 tokens
 
-## Tokenizer trained from scratch on Stanford notes
+## ClinicalBERTT tokenizer, trained from scratch on Stanford notes
 * Algorithm: WordPiece
 * Training data: All 159M Stanford notes in STARR-OMOP
 * Location: `/local-scratch/nigam/projects/clmbr_text_assets/models/refit_Bio_ClinicalBERT/`

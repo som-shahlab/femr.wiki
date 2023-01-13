@@ -1,3 +1,5 @@
+Note: takes ~28 hrs to run tokenizer on all Stanford notes
+
 ## ClinicalBERT tokenizer
 * Algorithm: WordPiece
 * Training data: MIMIC-III notes

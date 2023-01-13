@@ -19,14 +19,14 @@
 * Training data: MIMIC-III notes
 * Location: `/local-scratch/nigam/projects/clmbr_text_assets/models/Clinical-Longformer/`
 * Vocab size = 50265
-* Avg tokenized note length on all 159M Stanford notes: **XXXX** tokens
+* Avg tokenized note length on all 159M Stanford notes: **594** tokens
 
 ## Clinical-LongFormer tokenizer, trained from scratch on Stanford notes
 * Algorithm: Byte Pair Encoding
 * Training data: All 159M Stanford notes in STARR-OMOP
 * Location: `/local-scratch/nigam/projects/clmbr_text_assets/models/refit_Clinical-Longformer/`
 * Vocab size = 50265
-* Avg tokenized note length on all 159M Stanford notes: **XXXX** tokens
+* Avg tokenized note length on all 159M Stanford notes: **544** tokens
 
 ## Stats
 

@@ -21,7 +21,32 @@ NOTE: There can be many `visit_detail` entries for a single `visit_occurrence`, 
 
 <img width="560" alt="Screen Shot 2023-01-26 at 3 10 21 AM" src="https://user-images.githubusercontent.com/5491790/214821667-65ea2e97-c4ee-4b5d-8a13-36226387ba6f.png">
 
+Query to generate the above plot:
+
+```
+WITH vo AS (
+  SELECT DISTINCT(visit_occurrence_id) AS visit_id FROM `som-rit-phi-starr-prod.starr_omop_cdm5_deid_2022_08_10.visit_occurrence` where visit_concept_id = 9201
+)
+SELECT COUNT(vd.visit_occurrence_id) AS counter, vd.visit_occurrence_id FROM `som-rit-phi-starr-prod.starr_omop_cdm5_deid_2022_08_10.visit_detail` vd
+INNER JOIN vo
+ON vd.visit_occurrence_id = vo.visit_id 
+GROUP BY vd.visit_occurrence_id
+```
+
 On the other hand, there is only ever a maximum of one `visit_occurrence` per `visit_detail`.
+
+Query to verify this fact:
+```
+WITH vd AS (
+  SELECT DISTINCT(visit_occurrence_id) AS visit_id FROM `som-rit-phi-starr-prod.starr_omop_cdm5_deid_2022_08_10.visit_detail`
+)
+SELECT COUNT(vo.visit_occurrence_id) AS counter, vo.visit_occurrence_id FROM `som-rit-phi-starr-prod.starr_omop_cdm5_deid_2022_08_10.visit_occurrence` vo
+INNER JOIN vd
+ON vo.visit_occurrence_id = vd.visit_id 
+where vo.visit_concept_id = 9201
+GROUP BY vo.visit_occurrence_id
+HAVING counter > 1
+```
 
 It seems like joining together the `visit_detail` entries for a given `visit_occurrence` yields the same (start, end) times as the original `visit_occurrence` entry.
 

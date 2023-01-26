@@ -49,7 +49,8 @@ GROUP BY vo.visit_occurrence_id
 having vo_start = vd_start and vo_end = vd_end
 ```
 
-Results, which show `visit_detail` gets pushed to 23:59:59
+Results, which show `visit_detail` gets pushed to 23:59:59 or gets pushed to becoming a single-point-in-time event:
+
 <img width="837" alt="Screen Shot 2023-01-26 at 11 41 20 AM" src="https://user-images.githubusercontent.com/5491790/214934223-8f34936b-d715-4580-80e0-89c621d2aad4.png">
 
 

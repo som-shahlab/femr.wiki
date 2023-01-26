@@ -13,3 +13,6 @@ Within **starr_omop_cdm5_deid_2022_08_10**...
   * Of these, a total of 456 unique entries (456 total including duplicates) have `start_DATETIME == end_DATETIME` (i.e. are a single point in time).
 * There are a total of 1,213,407 entries in `visit_occurrence` that lack a corresponding entry in `visit_detail`
   * Of these unmatched entries, 1,187,722 of them are single point events
+* There are a total of 9,702,293 distinct entries in `visit_detail` (across all visit types, including outpatient)
+
+Conclusion: It seems like matching `visit_detail` events with their corresponding `visit_occurrence` event by `visit_occurrence_id` is a suitable means for combining the accurate (start, end) time info in the `visit_detail` table with the accurate inpatient concept labeling in the `visit_occurrence` table.

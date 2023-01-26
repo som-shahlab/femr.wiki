@@ -17,3 +17,10 @@ Version 4:
 Version 5:
 - source_code field (which contains the source clarity codes) added
 - /local-scratch/nigam/projects/ethanid/som-rit-phi-starr-prod.starr_omop_cdm5_deid_2022_09_05_extract_v5
+
+Version 6:
+- Original concept id mappings to map things back to OMOP concept ids
+- Add 3 more months of data
+- Visit rework, fixing dropped visits and improving the visit timing
+- omop_table now fixed to properly refer to the correct OMOP table
+- /local-scratch/nigam/projects/ethanid/som-rit-phi-starr-prod.starr_omop_cdm5_deid_2023_01_02_extract_v6

@@ -38,6 +38,21 @@ having vo_start = vd_start and vo_end = vd_end
 
 reveals that 294,508 'Visit/IP' entries in the `visit_occurrence` table have completely accurate (start,end) times -- in other words, joining together all the `visit_detail` entries that map to this `visit_occurrence` have a min start time and max end time equal to the `visit_occurrence`'s start and end time.
 
+And even in places where `visit_occurrence` and `visit_detail` disagree, it looks like `visit_occurrence` is more accurate, as the following SQL query reveals by looking through some of the results:
+```
+SELECT ANY_VALUE(vo.visit_concept_id), ANY_VALUE(vo.visit_start_DATETIME) as vo_start, ANY_VALUE(vo.visit_end_DATETIME) as vo_end, MIN(vd.visit_detail_start_DATETIME) as vd_start, MAX(vd.visit_detail_end_DATETIME) as vd_end 
+FROM `som-rit-phi-starr-prod.starr_omop_cdm5_deid_2022_08_10.visit_occurrence` vo 
+LEFT JOIN `som-rit-phi-starr-prod.starr_omop_cdm5_deid_2022_08_10.visit_detail` vd
+ON vo.visit_occurrence_id = vd.visit_occurrence_id
+where vo.visit_concept_id = 9201 and vd.visit_occurrence_id is not NULL
+GROUP BY vo.visit_occurrence_id
+having vo_start = vd_start and vo_end = vd_end
+```
+
+Results, which show `visit_detail` gets pushed to 23:59:59
+<img width="837" alt="Screen Shot 2023-01-26 at 11 41 20 AM" src="https://user-images.githubusercontent.com/5491790/214934223-8f34936b-d715-4580-80e0-89c621d2aad4.png">
+
+
 **Conclusion:** It seems like simply filtering by `visit_occurrence = 'Visit/IP'` and discarding single-point-in-time events is the best way to go. We can ignore the `visit_detail` table.
 
 The alternative matching `visit_detail` events with their corresponding `visit_occurrence` event by `visit_occurrence_id` is a complicated way for combining the accurate (start, end) time info in the `visit_detail` table with the accurate inpatient concept labeling in the `visit_occurrence` table, as this may require merging multiple `visit_detail` events together.

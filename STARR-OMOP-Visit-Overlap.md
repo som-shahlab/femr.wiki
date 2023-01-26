@@ -16,3 +16,8 @@ Within **starr_omop_cdm5_deid_2022_08_10**...
 * There are a total of 9,702,293 distinct entries in `visit_detail` (across all visit types, including outpatient)
 
 Conclusion: It seems like matching `visit_detail` events with their corresponding `visit_occurrence` event by `visit_occurrence_id` is a suitable means for combining the accurate (start, end) time info in the `visit_detail` table with the accurate inpatient concept labeling in the `visit_occurrence` table.
+
+NOTE: There can be many `visit_detail` entries for a single `visit_occurrence`, peaking at around 80 for a single `visit_occurrence`. Thus, we need to merge together `visit_detail`s that share the same `visit_occurrence_id`
+
+<img width="560" alt="Screen Shot 2023-01-26 at 3 10 21 AM" src="https://user-images.githubusercontent.com/5491790/214821667-65ea2e97-c4ee-4b5d-8a13-36226387ba6f.png">
+

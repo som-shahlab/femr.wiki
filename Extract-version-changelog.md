@@ -24,3 +24,7 @@ Version 6:
 - Visit rework, fixing dropped visits and improving the visit timing
 - omop_table now fixed to properly refer to the correct OMOP table
 - /local-scratch/nigam/projects/ethanid/som-rit-phi-starr-prod.starr_omop_cdm5_deid_2023_01_02_extract_v6
+
+Version 7:
+- Fixing more dropped visits
+- /local-scratch/nigam/projects/ethanid/som-rit-phi-starr-prod.starr_omop_cdm5_deid_2023_01_02_extract_v7

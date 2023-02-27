@@ -28,3 +28,9 @@ Version 6:
 Version 7:
 - Fixing more dropped visits
 - /local-scratch/nigam/projects/ethanid/som-rit-phi-starr-prod.starr_omop_cdm5_deid_2023_01_02_extract_v7
+
+Version 8:
+- Switch to a more recent version of the data with fewer filtered patients
+- New extract binary version (binary version 3), so requires latest CLMBR branch
+- No longer dropping short patients
+- /local-scratch/nigam/projects/ethanid/som-rit-phi-starr-prod.starr_omop_cdm5_deid_2023_02_08_extract_v8

@@ -40,9 +40,22 @@ WHERE visit_concept_id=9202
 -- Filter out visits that occur at a single point in time
 AND visit_start_DATETIME < visit_end_DATETIME
 ```
-* Deaths: 37,192 deaths (all of these are referred to as "in-hospital mortality")
+* Deaths: 37,192 deaths (all of these are referred to as "inhospital mortality", and all of them have a NULL value for `death_DATETIME` -- use `death_DATE` instead)
 ```
 SELECT COUNT(*) FROM `som-rit-phi-starr-prod.starr_omop_cdm5_deid_2023_02_08.death`
+```
+* Deaths during inpatient visit: 3,731 deaths (i.e. "inpatient mortality")
+```
+SELECT d.person_id, vo.visit_start_DATETIME, d.death_DATE, vo.visit_end_DATETIME, vo.visit_concept_id
+FROM `som-rit-phi-starr-prod.starr_omop_cdm5_deid_2023_02_08.death` as d
+  LEFT JOIN `som-rit-phi-starr-prod.starr_omop_cdm5_deid_2023_02_08.visit_occurrence` as vo
+    ON vo.person_id = d.person_id
+-- Get "Visit/IP" events
+WHERE vo.visit_concept_id = 9201
+-- Filter out visits that occur at a single point in time
+AND visit_start_DATETIME < visit_end_DATETIME
+-- Ensure that death occurs during visit
+AND vo.visit_start_DATETIME <= d.death_DATE AND d.death_DATE <= vo.visit_end_DATETIME
 ```
 
 

@@ -40,7 +40,7 @@ WHERE visit_concept_id=9202
 -- Filter out visits that occur at a single point in time
 AND visit_start_DATETIME < visit_end_DATETIME
 ```
-* Deaths: **37,192** deaths (all of these are referred to as "inhospital mortality", and all of them have a NULL value for `death_DATETIME` -- use `death_DATE` instead)
+* Deaths: **37,192** total deaths (all of these are referred to as "inhospital mortality" aka "inpatient mortality", and all of them have a NULL value for `death_DATETIME` -- use `death_DATE` instead)
 ```
 SELECT COUNT(*) FROM `som-rit-phi-starr-prod.starr_omop_cdm5_deid_2023_02_08.death`
 ```
@@ -61,4 +61,4 @@ AND vo.visit_start_DATETIME <= d.death_DATE AND d.death_DATE <= vo.visit_end_DAT
 
 # Terms
 
-All of the deaths in the STARR OMOP dataset are "in-hospital mortality." They are not all-cause, b/c all-cause requires linkage to the Social Security Death Index (which we don't do).
+All of the deaths in the STARR OMOP dataset are "in-hospital" aka "in-patient" mortality. They are not all-cause, b/c all-cause requires linkage to the Social Security Death Index (which we don't do).

@@ -4,11 +4,11 @@ Statistics from STARR OMOP `som-rit-phi-starr-prod.starr_omop_cdm5_deid_2023_02_
 
 Total # of...
 
-* Unique patients: 3,668,615 patients
+* Unique patients: **3,668,615 patients**
 ```
 SELECT COUNT(*) FROM `som-rit-phi-starr-prod.starr_omop_cdm5_deid_2023_02_08.person`
 ```
-* Unique patients with an in-patient visit: 246,357 patients
+* Unique patients with an in-patient visit: **246,357 patients**
 ```
 SELECT COUNT(DISTINCT(person_id)) FROM `som-rit-phi-starr-prod.starr_omop_cdm5_deid_2023_02_08.visit_occurrence` 
 -- Get "Visit/IP" events
@@ -16,7 +16,7 @@ WHERE visit_concept_id=9201
 -- Filter out visits that occur at a single point in time
 AND visit_start_DATETIME < visit_end_DATETIME
 ```
-* Unique patients with an out-patient visit: 1,060,684 patients
+* Unique patients with an out-patient visit: **1,060,684 patients**
 ```
 SELECT COUNT(DISTINCT(person_id)) FROM `som-rit-phi-starr-prod.starr_omop_cdm5_deid_2023_02_08.visit_occurrence` 
 -- Get "Visit/OP" events
@@ -24,7 +24,7 @@ WHERE visit_concept_id=9202
 -- Filter out visits that occur at a single point in time
 AND visit_start_DATETIME < visit_end_DATETIME
 ```
-* In-patient visits: 354,077 visits
+* In-patient visits: **354,077 visits**
 ```
 SELECT COUNT(*) FROM `som-rit-phi-starr-prod.starr_omop_cdm5_deid_2023_02_08.visit_occurrence` 
 -- Get "Visit/IP" events
@@ -32,7 +32,7 @@ WHERE visit_concept_id=9201
 -- Filter out visits that occur at a single point in time
 AND visit_start_DATETIME < visit_end_DATETIME
 ```
-* Outpatient visits: 8,656,948 visits
+* Outpatient visits: **8,656,948 visits**
 ```
 SELECT COUNT(*) FROM `som-rit-phi-starr-prod.starr_omop_cdm5_deid_2023_02_08.visit_occurrence` 
 -- Get "Visit/OP" events
@@ -40,11 +40,11 @@ WHERE visit_concept_id=9202
 -- Filter out visits that occur at a single point in time
 AND visit_start_DATETIME < visit_end_DATETIME
 ```
-* Deaths: 37,192 deaths (all of these are referred to as "inhospital mortality", and all of them have a NULL value for `death_DATETIME` -- use `death_DATE` instead)
+* Deaths: **37,192** deaths (all of these are referred to as "inhospital mortality", and all of them have a NULL value for `death_DATETIME` -- use `death_DATE` instead)
 ```
 SELECT COUNT(*) FROM `som-rit-phi-starr-prod.starr_omop_cdm5_deid_2023_02_08.death`
 ```
-* Deaths during inpatient visit: 3,731 deaths (i.e. "inpatient mortality")
+* Deaths during inpatient visit: **3,731** deaths (i.e. "inpatient mortality")
 ```
 SELECT d.person_id, vo.visit_start_DATETIME, d.death_DATE, vo.visit_end_DATETIME, vo.visit_concept_id
 FROM `som-rit-phi-starr-prod.starr_omop_cdm5_deid_2023_02_08.death` as d

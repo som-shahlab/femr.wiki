@@ -1,5 +1,7 @@
 # STARR OMOP Sanity Checks
 
+## Statistics
+
 Statistics from STARR OMOP `som-rit-phi-starr-prod.starr_omop_cdm5_deid_2023_02_08`.
 
 Total # of...
@@ -58,7 +60,34 @@ AND visit_start_DATETIME < visit_end_DATETIME
 AND vo.visit_start_DATETIME <= d.death_DATE AND d.death_DATE <= vo.visit_end_DATETIME
 ```
 
+## Queries
+Align each patients with their last visit date and recorded death date:
+```
+-- Get last visit for each patient
+WITH last_visit_datetime AS (
+  SELECT MAX(visit_end_DATETIME) as last_visit_time, COUNT(*) as total_number_of_visits, person_id 
+  FROM  `som-rit-phi-starr-prod.starr_omop_cdm5_deid_2023_02_08.visit_occurrence` 
+  -- Needed to filter out single time point visits (which weirdly occur frequently after death dates)
+  WHERE visit_start_DATETIME < visit_end_DATETIME
+  GROUP BY person_id
+)
+SELECT d.person_id, 
+        last_visit_datetime.last_visit_time, 
+        d.death_DATE, 
+        last_visit_datetime.total_number_of_visits,
+        CASE WHEN d.death_DATE <= last_visit_datetime.last_visit_time THEN True ELSE False END AS death_occurs_before_visit_end,
+        DATETIME_DIFF(d.death_DATE, last_visit_datetime.last_visit_time, DAY) AS days_after_visit_end_till_death
+FROM `som-rit-phi-starr-prod.starr_omop_cdm5_deid_2023_02_08.death` as d
+LEFT JOIN last_visit_datetime 
+  ON d.person_id = last_visit_datetime.person_id
+  ORDER BY person_id
+```
+Note that there are many patients with visits after their death date, sometimes even years after (see `patient_id = 29924381` or `patient_id = 29924660` for example). These after-death visits are all single time point events, so we need to filter them out.
 
-# Terms
+## Terms
 
 All of the deaths in the STARR OMOP dataset are "in-hospital" aka "in-patient" mortality. They are not all-cause, b/c all-cause requires linkage to the Social Security Death Index (which we don't do).
+
+## Gotchas
+
+You need to filter out 

@@ -60,7 +60,10 @@ AND visit_start_DATETIME < visit_end_DATETIME
 AND vo.visit_start_DATETIME <= d.death_DATE AND d.death_DATE <= vo.visit_end_DATETIME
 ```
 
-## Queries
+## Sanity Checks
+
+### Death dates
+
 Align each patients with their last visit date and recorded death date:
 ```
 -- Get last visit for each patient
@@ -83,6 +86,15 @@ LEFT JOIN last_visit_datetime
   ORDER BY person_id
 ```
 Note that there are many patients with visits after their death date, sometimes even years after (see `patient_id = 29924381` or `patient_id = 29924660` for example). These after-death visits are all single time point events, so we need to filter them out.
+
+<img width="739" alt="Days between death and last visit ends" src="https://user-images.githubusercontent.com/5491790/227049695-3d534a5e-7834-4a35-ba5b-54c3bb1822d7.png">
+
+### Birth dates
+
+Distribution of patient birth years (jittered)
+
+![Birth Years](https://user-images.githubusercontent.com/5491790/227049744-762366e7-0cac-4308-99ef-a9c0df3b0ec1.png)
+
 
 ## Terms
 

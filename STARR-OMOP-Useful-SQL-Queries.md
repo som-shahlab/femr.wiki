@@ -42,11 +42,11 @@ WHERE visit_concept_id=9202
 -- Filter out visits that occur at a single point in time
 AND visit_start_DATETIME < visit_end_DATETIME
 ```
-* Deaths: **37,192** total deaths (all of these are referred to as "inhospital mortality" aka "inpatient mortality", and all of them have a NULL value for `death_DATETIME` -- use `death_DATE` instead)
+* Deaths: **37,192** total deaths (Note: all of them have a NULL value for `death_DATETIME` -- use `death_DATE` instead)
 ```
 SELECT COUNT(*) FROM `som-rit-phi-starr-prod.starr_omop_cdm5_deid_2023_02_08.death`
 ```
-* Deaths during inpatient visit: **3,731** deaths (i.e. "inpatient mortality")
+* Deaths during inpatient visit: **3,731** deaths
 ```
 SELECT d.person_id, vo.visit_start_DATETIME, d.death_DATE, vo.visit_end_DATETIME, vo.visit_concept_id
 FROM `som-rit-phi-starr-prod.starr_omop_cdm5_deid_2023_02_08.death` as d
@@ -58,6 +58,20 @@ WHERE vo.visit_concept_id = 9201
 AND visit_start_DATETIME < visit_end_DATETIME
 -- Ensure that death occurs during visit
 AND vo.visit_start_DATETIME <= d.death_DATE AND d.death_DATE <= vo.visit_end_DATETIME
+```
+* ICU visits: **90,625** visits
+```
+-- Count # of visits for each ICU care site 
+WITH care_site_counter AS (
+  SELECT vo.care_site_id, MIN(cs.care_site_name) as name, COUNT(vo.care_site_id) as counter 
+    FROM `som-rit-phi-starr-prod.starr_omop_cdm5_deid_lite_2023_02_08.visit_detail` as vo
+    LEFT JOIN `som-rit-phi-starr-prod.starr_omop_cdm5_deid_lite_2023_02_08.care_site` as cs
+      ON vo.care_site_id = cs.care_site_id
+  -- Limit to just ICU visits
+  WHERE cs.care_site_name LIKE "%ICU%"
+  GROUP BY vo.care_site_id ORDER BY counter DESC
+)
+SELECT SUM(counter) FROM care_site_counter
 ```
 
 ## Sanity Checks
@@ -96,10 +110,10 @@ Distribution of patient birth years (jittered)
 ![Birth Years](https://user-images.githubusercontent.com/5491790/227049744-762366e7-0cac-4308-99ef-a9c0df3b0ec1.png)
 
 
-## Terms
-
-All of the deaths in the STARR OMOP dataset are "in-hospital" aka "in-patient" mortality. They are not all-cause, b/c all-cause requires linkage to the Social Security Death Index (which we don't do).
-
 ## Gotchas
 
-You need to filter out 
+### Deaths
+
+Most of the deaths in the STARR OMOP dataset are "in-hospital" aka "in-patient" mortality. They are not all-cause, b/c all-cause requires linkage to the Social Security Death Index (which we don't do). They are also not all inhospital, see:
+
+<img width="830" alt="Screen Shot 2023-03-23 at 12 43 19 PM" src="https://user-images.githubusercontent.com/5491790/227333492-4b55a35b-911f-4855-ab97-5b0596617493.png">

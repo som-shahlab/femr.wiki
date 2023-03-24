@@ -59,6 +59,21 @@ AND visit_start_DATETIME < visit_end_DATETIME
 -- Ensure that death occurs during visit
 AND vo.visit_start_DATETIME <= d.death_DATE AND d.death_DATE <= vo.visit_end_DATETIME
 ```
+* Deaths during ICU visits: **290** visits
+```
+SELECT d.person_id, vo.visit_start_DATETIME, d.death_DATE, vo.visit_end_DATETIME, vo.visit_concept_id
+FROM `som-rit-phi-starr-prod.starr_omop_cdm5_deid_2023_02_08.death` as d
+  LEFT JOIN `som-rit-phi-starr-prod.starr_omop_cdm5_deid_2023_02_08.visit_occurrence` as vo
+    ON vo.person_id = d.person_id
+  LEFT JOIN `som-rit-phi-starr-prod.starr_omop_cdm5_deid_2023_02_08.care_site` as cs
+    ON vo.care_site_id = cs.care_site_id
+-- Get "ICU" visits
+WHERE cs.care_site_name LIKE "%ICU%"
+-- Filter out visits that occur at a single point in time
+AND visit_start_DATETIME < visit_end_DATETIME
+-- Ensure that death occurs during visit
+AND vo.visit_start_DATETIME <= d.death_DATE AND d.death_DATE <= vo.visit_end_DATETIME
+```
 * ICU visits: **90,625** visits
 ```
 -- Count # of visits for each ICU care site 

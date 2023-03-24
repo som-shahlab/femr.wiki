@@ -1,4 +1,4 @@
-Node specs (CPUs and GPUs) for Carina:
+Specs for each node (CPUs and GPUs) in Carina:
 
 ### Partition: `gpu`
 

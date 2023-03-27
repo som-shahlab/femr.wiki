@@ -15,6 +15,7 @@ Nodes: secure-gpu-3, secure-gpu-4, secure-gpu-5, secure-gpu-6, secure-gpu-7
 Nodes: secure-gpu-9
 * CPUs: 56
 * GPUs: 4 A100s (80GB each)
+* RAM: 450GB
 
 ## Commands
 

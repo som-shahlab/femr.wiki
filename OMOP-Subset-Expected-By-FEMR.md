@@ -6,7 +6,7 @@ Note that we have a tutorial that generates this minimal subset for MIMIC: https
 
 Tables required:
 
-## Concept
+### Concept
 
 https://ohdsi.github.io/CommonDataModel/cdm54.html#CONCEPT
 

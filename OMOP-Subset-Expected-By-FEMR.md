@@ -10,9 +10,10 @@ Tables required:
 
 https://ohdsi.github.io/CommonDataModel/cdm54.html#CONCEPT
 
-The concept table is a dictionary defining all shared constants within the database.
+The concept table is a dictionary defining all "concepts" within the database.
 
-You can download an existing one from Athena (https://athena.ohdsi.org/search-terms/start), or you can generate your own. We highly, highly recommend starting with a copy from Athena as that will allow the use of omop ontologies and labeling functions.
+
+You can download an existing one from Athena (click download on https://athena.ohdsi.org/search-terms/start), or you can generate your own. We highly, highly recommend starting with a copy from Athena as that will allow the use of omop ontologies and labeling functions.
 
 The following are the required columns and example data.
 
@@ -23,6 +24,7 @@ standard_concept should be left blank for custom entries.
 | 1          | Non-Hispanic | Ethnicity     |                 | Non-Hispanic |
 | 2          | White        | Race          |                 | White        |
 | 3          | Male         | Gender        |                 | Male         |
+| 10          | Diabetes mellitus         | ICD10CM        |                 |      E08-E13    |
 
 ### Person
 

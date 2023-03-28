@@ -28,7 +28,9 @@ standard_concept should be left blank for custom entries.
 
 https://ohdsi.github.io/CommonDataModel/cdm54.html#PERSON
 
-We require birth date, gender, ethnicity and race.
+The person table identifies all patients within the dataset with some demographics information.
+
+We require birth date, gender, ethnicity and race. Enter 0 when the value is unknown.
 
 Example dummy data
 
@@ -42,6 +44,9 @@ Example dummy data
 ### Observation
 
 https://ohdsi.github.io/CommonDataModel/cdm54.html#OBSERVATION
+
+The observation table allows the attachment of arbitrary events, with either numeric or string values, to a timeline.
+It also supports optional visit_id links.
 
 We require person_id, observation_concept_id, observation_datetime. value_as_string and visit_occurence_id are optional.
 

@@ -22,7 +22,8 @@ Nodes: secure-gpu-9
 * GPUs: 4 A100s (80GB each)
 * RAM: 450GB
 * nvidia-smi:
-![Uploading Screen Shot 2023-03-29 at 6.54.07 PM.png…]()
+<img width="802" alt="Screen Shot 2023-03-29 at 6 54 07 PM" src="https://user-images.githubusercontent.com/5491790/228708069-6e60f2f7-6bdf-482c-8e1e-a5bf2e8c11e1.png">
+
 
 
 ## Commands

@@ -11,6 +11,9 @@ Nodes: secure-gpu-3, secure-gpu-4, secure-gpu-5, secure-gpu-6, secure-gpu-7
 * CPUs: 20
 * GPUs: 4 V100s (32GB each)
 * RAM: 250GB
+* nvidia-smi:
+<img width="797" alt="Screen Shot 2023-03-29 at 6 54 39 PM" src="https://user-images.githubusercontent.com/5491790/228707955-d13813bc-18be-48b8-8f6a-7324bb1886ef.png">
+
 
 ### Partition: `nigam-a100`
 
@@ -18,6 +21,9 @@ Nodes: secure-gpu-9
 * CPUs: 56
 * GPUs: 4 A100s (80GB each)
 * RAM: 450GB
+* nvidia-smi:
+![Uploading Screen Shot 2023-03-29 at 6.54.07 PM.png…]()
+
 
 ## Commands
 

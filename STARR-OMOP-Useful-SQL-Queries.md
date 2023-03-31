@@ -74,19 +74,15 @@ AND visit_start_DATETIME < visit_end_DATETIME
 -- Ensure that death occurs during visit
 AND vo.visit_start_DATETIME <= d.death_DATE AND d.death_DATE <= vo.visit_end_DATETIME
 ```
-* ICU visits: **90,625** visits
+* ICU visits: **90,505** visits (`visit_detail` seems more comprehensive than `visit_occurrence` for ICU queries)
 ```
--- Count # of visits for each ICU care site 
-WITH care_site_counter AS (
-  SELECT vo.care_site_id, MIN(cs.care_site_name) as name, COUNT(vo.care_site_id) as counter 
-    FROM `som-rit-phi-starr-prod.starr_omop_cdm5_deid_lite_2023_02_08.visit_detail` as vo
-    LEFT JOIN `som-rit-phi-starr-prod.starr_omop_cdm5_deid_lite_2023_02_08.care_site` as cs
-      ON vo.care_site_id = cs.care_site_id
-  -- Limit to just ICU visits
-  WHERE cs.care_site_name LIKE "%ICU%"
-  GROUP BY vo.care_site_id ORDER BY counter DESC
-)
-SELECT SUM(counter) FROM care_site_counter
+SELECT vo.person_id, vo.visit_detail_start_DATETIME, vo.visit_detail_end_DATETIME
+  FROM `som-nero-nigam-starr.starr_omop_cdm5_deid_lite_2023_02_08.visit_detail` as vo
+  LEFT JOIN `som-nero-nigam-starr.starr_omop_cdm5_deid_lite_2023_02_08.care_site` as cs
+    ON vo.care_site_id = cs.care_site_id
+-- Limit to just ICU visits
+WHERE cs.care_site_name LIKE "%ICU%"
+and vo.visit_detail_start_DATETIME < vo.visit_detail_end_DATETIME
 ```
 
 ## Sanity Checks

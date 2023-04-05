@@ -24,7 +24,11 @@ Nodes: secure-gpu-9
 * nvidia-smi:
 <img width="802" alt="Screen Shot 2023-03-29 at 6 54 07 PM" src="https://user-images.githubusercontent.com/5491790/228708069-6e60f2f7-6bdf-482c-8e1e-a5bf2e8c11e1.png">
 
+### Partition: `normal`
 
+Nodes: secure-1,secure-2,secure-6,secure-11,secure-15
+* CPUs: 32
+* RAM: 370GB
 
 ## Commands
 

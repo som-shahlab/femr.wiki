@@ -1,0 +1,4 @@
+- create a VM instance, select Debian 11, CUDA 11
+- install https://storage.googleapis.com/jax-releases/cuda11/jaxlib-0.4.7+cuda11.cudnn86-cp310-cp310-manylinux2014_x86_64.whl
+- do `pip install --upgrade "jax[cuda11_pip]==0.4.8"`
+- do `pip install "femr_cuda[models]"`

@@ -1,5 +1,27 @@
-- create a VM instance
-- boot disk, operating system: deep learning on linux, select Debian 11, CUDA 11
-- install https://storage.googleapis.com/jax-releases/cuda11/jaxlib-0.4.7+cuda11.cudnn86-cp310-cp310-manylinux2014_x86_64.whl
-- do `pip install --upgrade "jax[cuda11_pip]==0.4.8"`
-- do `pip install "femr_cuda[models]"`
+1. Click the "Create Enstance" button in the compute section of the GCP console: https://console.cloud.google.com/compute/instances?project=som-nero-nigam-starr
+
+2. **Include your name in the name of the instance**
+
+3. **Make sure to obtain 8 GB of RAM**
+
+4. In the VM settings, there will be a "Boot disk" section.
+
+5. Press "Change" in the "Boot disk" section.
+
+6. Select the "Deep Learning on Linux" operating system.
+
+7. Choose the version titled "Debian 11 based Deep Learning VM with CUDA 11 M109"
+
+8. SSH into the instance. The recommended approach is to install https://cloud.google.com/sdk/docs/install on your machine and then use gcloud compute ssh.
+
+9. Create a conda environment. `conda create -n femr python=3.10 -c conda-forge`
+
+10. Activate the conda environment. `conda activate femr`
+
+11. Copy the jax wheel to the instance. `gsutil cp gs://femr_jax_wheels/jaxlib-0.4.7+cuda11.cudnn86-cp310-cp310-manylinux2014_x86_64.whl .`
+
+12. Install the jax wheel on the instance. `pip install jaxlib-0.4.7+cuda11.cudnn86-cp310-cp310-manylinux2014_x86_64.whl`
+
+13. Install jax. `pip install "jax[cuda11_pip]==0.4.8"`
+
+14. Install femr. `pip install "femr_cuda[models]"`

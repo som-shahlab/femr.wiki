@@ -36,7 +36,8 @@ Version 8:
 - /local-scratch/nigam/projects/ethanid/som-rit-phi-starr-prod.starr_omop_cdm5_deid_2023_02_08_extract_v8
 
 Version 9:
-- 7 more months of data
+- 6 more months of data
 - Completely rework handling of source codes so that the extracts are 25% lighter and automatically featurize source codes
 - Fix drug code ontology
 - Improve visit_detail processing by taking advantage of OMOP visit ontologies
+- /share/pi/nigam/data/som-rit-phi-starr-prod.starr_omop_cdm5_deid_2023_08_13_extract_v9

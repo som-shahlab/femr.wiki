@@ -34,3 +34,9 @@ Version 8:
 - New extract binary version (binary version 3), so requires latest CLMBR branch
 - No longer dropping short patients
 - /local-scratch/nigam/projects/ethanid/som-rit-phi-starr-prod.starr_omop_cdm5_deid_2023_02_08_extract_v8
+
+Version 9:
+- 7 more months of data
+- Completely rework handling of source codes so that the extracts are 25% lighter and automatically featurize source codes
+- Fix drug code ontology
+- Improve visit_detail processing by taking advantage of OMOP visit ontologies

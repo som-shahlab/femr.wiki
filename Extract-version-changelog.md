@@ -45,6 +45,7 @@ Version 9:
 - Fix FEMR handling of observation and measurement tables to process value_as_concept_id
 - Fix the following bugs in STARR-OMOP
     - Typos in visit mappings
+    - Incorrectly duplicated visit rows
     - Poorly designed duplicate source concept ids
     - Bad mapping to ICD10 instead of ICD10CM
     - value_as_concept_id for measurement and observation tables

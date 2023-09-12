@@ -38,6 +38,14 @@ Version 8:
 Version 9:
 - 6 more months of data
 - Completely rework handling of source codes so that the extracts are 25% lighter and automatically featurize source codes
+- Enable handing of data elements that are not mappable to any standard OMOP concept
+- More dictionary compression to shrink extracts by 25%
 - Fix drug code ontology
 - Improve visit_detail processing by taking advantage of OMOP visit ontologies
+- Fix FEMR handling of observation and measurement tables to process value_as_concept_id
+- Fix the following bugs in STARR-OMOP
+    - Typos in visit mappings
+    - Poorly designed duplicate source concept ids
+    - Bad mapping to ICD10 instead of ICD10CM
+    - value_as_concept_id for measurement and observation tables
 - /share/pi/nigam/data/som-rit-phi-starr-prod.starr_omop_cdm5_deid_2023_08_13_extract_v9

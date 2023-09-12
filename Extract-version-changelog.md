@@ -49,4 +49,4 @@ Version 9:
     - Poorly designed duplicate source concept ids
     - Bad mapping to ICD10 instead of ICD10CM
     - value_as_concept_id for measurement and observation tables
-- /share/pi/nigam/data/som-rit-phi-starr-prod.starr_omop_cdm5_deid_2023_08_13_extract_v9
+- gs://extract_backups/som-rit-phi-starr-prod.starr_omop_cdm5_deid_2023_08_13_extract_v9

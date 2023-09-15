@@ -1,4 +1,4 @@
-1. Click the "Create Enstance" button in the compute section of the GCP console: https://console.cloud.google.com/compute/instances?project=som-nero-nigam-starr
+1. Click the "Create Enstance" button in the compute section of the GCP console: https://console.cloud.google.com/compute/instances?project=som-nero-nigam-starr (NOTE: If you need to download data from a bucket stored on `som-nero-phi-nigam-starr` you will want to create your VM on `som-nero-phi-nigam-starr` instead)
 
 2. **Include your name in the name of the instance**
 

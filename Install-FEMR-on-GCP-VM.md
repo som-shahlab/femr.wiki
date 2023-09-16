@@ -12,7 +12,7 @@
 
 7. Choose the version titled "Debian 11 based Deep Learning VM with CUDA 11 M109"
 
-8. Give yourself enough hard drive space. See https://chat.openai.com/share/a26c2b84-9395-4675-8de4-1ff83ec05a88 for details.
+8. Give yourself enough hard drive space by adding Local SSD if you're going to be doing an extract on eg STARR-OMOP or Truven. See https://chat.openai.com/share/a26c2b84-9395-4675-8de4-1ff83ec05a88 for details.
 
 9. Launch the instance. Note that if you get an error like `Invalid value for field 'resource.disks[0].initializeParams.diskType': ''. The URL is malformed.` you may need to retry creating the instance using the GCloud CLI. To get the exact command, go through the process above, but copy/paste the code using the "Equivalent Code" button in the upper right corner of the instance creation page.
 
@@ -29,3 +29,5 @@
 15. Install jax. `pip install "jax[cuda11_pip]==0.4.8"`
 
 16. Install femr. `pip install "femr_cuda[models]"`
+
+17. If you need to download a folder hosted in a GCP Bucket you can download that directly to the VM instance using the `gsutil cp` command e.g., `gsutil cp -r gs://truven_backup/TRUVEN_CDMv5/ .` NOTE: If you mounted an external SSD disk, be sure you have write permission. You can use e.g., `sudo chown [USERNAME]:[USERNAME] [MOUNTED_DIR]` where `MOUNTED_DIR` is the path indicated under the `Mounted on` column when you call `df -T -h`

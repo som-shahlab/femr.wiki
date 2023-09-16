@@ -12,6 +12,8 @@
 
 7. Choose the version titled "Debian 11 based Deep Learning VM with CUDA 11 M109"
 
+8. Launch the instance. Note that if you get an error like `Invalid value for field 'resource.disks[0].initializeParams.diskType': ''. The URL is malformed.` you may need to retry creating the instance using the GCloud CLI. To get the exact command, go through the process above, but copy/paste the code using the "Equivalent Code" button in the upper right corner of the instance creation page.
+
 8. SSH into the instance. The recommended approach is to install https://cloud.google.com/sdk/docs/install on your machine and then use gcloud compute ssh.
 
 9. Create a conda environment. `conda create -n femr python=3.10 -c conda-forge`

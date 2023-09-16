@@ -2,7 +2,7 @@
 
 2. **Include your name in the name of the instance**
 
-3. **Make sure to obtain 8 GB of RAM**
+3. **Make sure to obtain 8 GB of RAM**. 
 
 4. In the VM settings, there will be a "Boot disk" section.
 
@@ -12,18 +12,20 @@
 
 7. Choose the version titled "Debian 11 based Deep Learning VM with CUDA 11 M109"
 
-8. Launch the instance. Note that if you get an error like `Invalid value for field 'resource.disks[0].initializeParams.diskType': ''. The URL is malformed.` you may need to retry creating the instance using the GCloud CLI. To get the exact command, go through the process above, but copy/paste the code using the "Equivalent Code" button in the upper right corner of the instance creation page.
+8. Give yourself enough hard drive space using the Boot Disk configuration menu. If you're planning to perform an extract, allocate at least 2000 GB.
 
-8. SSH into the instance. The recommended approach is to install https://cloud.google.com/sdk/docs/install on your machine and then use gcloud compute ssh.
+9. Launch the instance. Note that if you get an error like `Invalid value for field 'resource.disks[0].initializeParams.diskType': ''. The URL is malformed.` you may need to retry creating the instance using the GCloud CLI. To get the exact command, go through the process above, but copy/paste the code using the "Equivalent Code" button in the upper right corner of the instance creation page.
 
-9. Create a conda environment. `conda create -n femr python=3.10 -c conda-forge`
+10. SSH into the instance. The recommended approach is to install https://cloud.google.com/sdk/docs/install on your machine and then use gcloud compute ssh.
 
-10. Activate the conda environment. `conda activate femr`
+11. Create a conda environment. `conda create -n femr python=3.10 -c conda-forge`
 
-11. Copy the jax wheel to the instance. `gsutil cp gs://femr_jax_wheels/jaxlib-0.4.7+cuda11.cudnn86-cp310-cp310-manylinux2014_x86_64.whl .`
+12. Activate the conda environment. `conda activate femr`
 
-12. Install the jax wheel on the instance. `pip install jaxlib-0.4.7+cuda11.cudnn86-cp310-cp310-manylinux2014_x86_64.whl`
+13. Copy the jax wheel to the instance. `gsutil cp gs://femr_jax_wheels/jaxlib-0.4.7+cuda11.cudnn86-cp310-cp310-manylinux2014_x86_64.whl .`
 
-13. Install jax. `pip install "jax[cuda11_pip]==0.4.8"`
+14. Install the jax wheel on the instance. `pip install jaxlib-0.4.7+cuda11.cudnn86-cp310-cp310-manylinux2014_x86_64.whl`
 
-14. Install femr. `pip install "femr_cuda[models]"`
+15. Install jax. `pip install "jax[cuda11_pip]==0.4.8"`
+
+16. Install femr. `pip install "femr_cuda[models]"`

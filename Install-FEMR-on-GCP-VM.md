@@ -12,7 +12,7 @@
 
 7. Choose the version titled "Debian 11 based Deep Learning VM with CUDA 11 M109"
 
-8. Give yourself enough hard drive space using the Boot Disk configuration menu. If you're planning to perform an extract, allocate at least 2000 GB.
+8. Give yourself enough hard drive space. See https://chat.openai.com/share/a26c2b84-9395-4675-8de4-1ff83ec05a88 for details.
 
 9. Launch the instance. Note that if you get an error like `Invalid value for field 'resource.disks[0].initializeParams.diskType': ''. The URL is malformed.` you may need to retry creating the instance using the GCloud CLI. To get the exact command, go through the process above, but copy/paste the code using the "Equivalent Code" button in the upper right corner of the instance creation page.
 

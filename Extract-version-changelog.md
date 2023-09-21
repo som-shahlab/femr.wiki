@@ -33,7 +33,7 @@ Version 8:
 - Switch to a more recent version of the data with fewer filtered patients
 - New extract binary version (binary version 3), so requires latest CLMBR branch
 - No longer dropping short patients
-- /local-scratch/nigam/projects/ethanid/som-rit-phi-starr-prod.starr_omop_cdm5_deid_2023_02_08_extract_v8
+- [Carina] /share/pi/nigam/data/som-rit-phi-starr-prod.starr_omop_cdm5_deid_2023_02_08_extract_v8
 
 Version 9:
 - 6 more months of data
@@ -49,4 +49,5 @@ Version 9:
     - Poorly designed duplicate source concept ids
     - Bad mapping to ICD10 instead of ICD10CM
     - value_as_concept_id for measurement and observation tables
-- gs://extract_backups/som-rit-phi-starr-prod.starr_omop_cdm5_deid_2023_08_13_extract_v9
+- [Carina] /share/pi/nigam/data/som-rit-phi-starr-prod.starr_omop_cdm5_deid_2023_08_13_extract_v9_lite (no notes, no metadata)
+- [GCP] gs://extract_backups/som-rit-phi-starr-prod.starr_omop_cdm5_deid_2023_08_13_extract_v9 (includes notes and metadata)

@@ -18,7 +18,7 @@ This document is a comprehensive guide that explains the entire pipeline we use 
 
 ### OMOP CDM v 5.3 to Patient Timeline:
 
-The standardized data in the OMOP CDM format is further processed to create a patient timeline, which organizes the data chronologically for each patient. For FEMR v1, this is carried out using FEMRDataset() and for FEMR v2, it is carried out using MEDS.
+The standardized data in the OMOP CDM format is further processed to create a patient timeline, which organizes the data chronologically for each patient. For FEMR v1, this is carried out using [FEMRDataset()](https://github.com/som-shahlab/hf_ehr/blob/66267949f72323a2dbf719f19c1322884b5b519f/hf_ehr/data/datasets.py#L224) and for FEMR v2, it is carried out using MEDS.
 
 
 ## Differences Between FEMR v1 and FEMR v2

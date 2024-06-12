@@ -22,8 +22,6 @@ Insert the image here. Explain the process
 | **Code Featurization**      | - Converts patient codes into a sparse vector **v** of length **l** where  **v_i** is the frequency of code i           | - Same as FEMR v1                                                     |
 | **Labels**             | - Uses a custom `Label` class that returns prediction timestamp and label value (similar to FEMR v2) but not the patient id.           | - Uses the MEDS schema to define labels which also include the patient id.                                           |
 | **Splits**             | Performs Train/Validation/Test splits using `get_patient_splits_by_idx`  | Train-Test split based on `generate_hash_split`                                    |
-|                        |                              | Generate hash split                                   |
-| **K.G Traversal**      | Ontology maps Athena         | Same                                                  |
-|                        | to codes and vocab/codes     |                                                       |
+| **Ontology**      | From the Athena ontology CONCEPT.csv, codes are generated as: `vocabulary_id / concept_code` followed by their textual definition stored in `concept_name`         | Same as v1                                                 |
 | **Ease of Build**      |                              | Performance issues (speed)                            |
 | **Tokenizer**          | Model-Based featurization    | Model-specific                                        |

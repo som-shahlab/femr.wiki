@@ -10,19 +10,19 @@ This document is a comprehensive guide that explains the entire pipeline we use 
 
 ![Workflow Diagram](https://github.com/som-shahlab/hf_ehr/blob/main/assets/femr.png)
 
-## Clarity to OMOP CDM v 5.3:
+### Clarity to OMOP CDM v 5.3:
 
 **Clarity:** This step involves extracting patient data from the Clarity database, which is a comprehensive data warehouse used for reporting and analytics.
 
 **Done by Research IT:** The extraction and initial processing of data from Clarity are performed by the Research IT team. The data is then converted into the OMOP Common Data Model (CDM) version 5.3 format, a standardized data model designed to enable the systematic analysis of disparate observational databases.
 
-## OMOP CDM v 5.3 to Patient Timeline:
+### OMOP CDM v 5.3 to Patient Timeline:
 
 The standardized data in the OMOP CDM format is further processed to create a patient timeline, which organizes the data chronologically for each patient.
 
 **Done using FEMR:** This transformation into a patient timeline is carried out using the FEMR (Federated Electronic Medical Record) system.
 
-## Patient Timeline to Various Feature Engineering Steps:
+### Patient Timeline to Various Feature Engineering Steps:
 
 **Code Featurization:** Converts patient codes into a sparse vector \(\vec{v}\) of length \(l\), where \(v_{i}\) is the frequency of code \(i\). This step involves transforming the patient timeline data into a numerical format suitable for machine learning models.
 

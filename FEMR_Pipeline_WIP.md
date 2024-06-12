@@ -14,8 +14,7 @@ Insert the image here. Explain the process
 
 |                        | Femr v1                      | Femr v2                                               |
 |------------------------|------------------------------|-------------------------------------------------------|
-| **ETL**                |                              |                                                       |
-|                        | - Perform joins on patients using the relational tables in STARR | - Perform joins on patients using the relational tables in STARR                  |
+|  **ETL**                       | - Perform joins on patients using the relational tables in STARR | - Perform joins on patients using the relational tables in STARR                  |
 |                        | - <u>**Transforms**</u> source codes to concept codes |  - <u>**Retains**</u> original source codes                                     |
 |                        | - Perform 6 data transformations like `Move billing codes to the end of each visit`, `Move all events to after the birth of a patient` etc. They can be found [here](https://github.com/som-shahlab/femr/blob/41409742b9f7166ac781e8225d84c1dfac6b81e5/src/femr/transforms/stanford.py) |   |                                                     |
 | **MEDS**               | - There is <u>**NO**</u> support in v1 to convert OMOP to MEDS format.                         | - Converts OMOP to MEDS data format using <u>**meds_etl_omop**</u> (found [here](https://github.com/som-shahlab/femr/tree/main?tab=readme-ov-file#stanford-starr-omop-data)) and adds transformations like 'moving billing codes to the end of the day`  using <u>**femr_stanford_omop_fixer**</u>                            |

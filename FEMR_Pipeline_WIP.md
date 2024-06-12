@@ -16,6 +16,10 @@ This document is a comprehensive guide that explains the entire pipeline we use 
 
 **Done by Research IT:** The extraction and initial processing of data from Clarity are performed by the Research IT team. The data is then converted into the OMOP Common Data Model (CDM) version 5.3 format, a standardized data model designed to enable the systematic analysis of disparate observational databases.
 
+### OMOP CDM v 5.3 to Patient Timeline:
+
+The standardized data in the OMOP CDM format is further processed to create a patient timeline, which organizes the data chronologically for each patient. For FEMR v1, this is carried out using FEMRDataset() and for FEMR v2, it is carried out using MEDS.
+
 
 ## Differences Between FEMR v1 and FEMR v2
 

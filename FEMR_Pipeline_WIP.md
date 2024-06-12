@@ -9,6 +9,8 @@ This document is a comprehensive guide that explains the entire pipeline we use 
 ## Data Flow and Processes
 Insert the image here. Explain the process
 
+![Workflow Diagram](https://github.com/som-shahlab/hf_ehr/blob/main/assets/femr.png)
+
 
 ## Differences Between FEMR v1 and FEMR v2
 

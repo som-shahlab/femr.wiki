@@ -35,3 +35,7 @@ The standardized data in the OMOP CDM format is further processed to create a pa
 | **Splits**             | - Performs Train/Validation/Test splits using `get_patient_splits_by_idx`. It can be found [here](https://github.com/som-shahlab/ehrshot-benchmark/blob/f234515cf3da5322eb173df76c4f28fc7e979a3a/ehrshot/utils.py#L206)  | - Train-Test split based on `generate_hash_split`. It can be found [here](https://github.com/som-shahlab/femr/blob/41409742b9f7166ac781e8225d84c1dfac6b81e5/src/femr/splits.py#L15)                                    |
 | **Ontology**      | - Same as FEMR v2         | - From the [Athena](https://athena.ohdsi.org/search-terms/start) ontology CONCEPT.csv, codes are generated as: `vocabulary_id / concept_code` followed by their textual definition stored in `concept_name`                                              |
 | **Ease of Build**      | - Hard to build due to lots of complex dependencies                             | - Lots of bugs and performance issues in terms of speed                           |
+
+
+## Alternatives to FEMR
+There is a python package called [PyHealth](https://pyhealth.readthedocs.io/en/latest/) for training Foundation Models on EHR. But Michael ran some benchmarking tests last year and it was painfully slow because it uses pandas dataframes under the hood. Maybe using `polar` would speed up the package. Here are the preliminary results from [Michael's analysis](https://docs.google.com/document/d/1yzZWnx-f_lO2l_Ai2WdZ0SNHrjOdft-c3LkY60jb4s8/edit#heading=h.opihaup40t5n). 

@@ -38,4 +38,4 @@ The standardized data in the OMOP CDM format is further processed to create a pa
 
 
 ## Alternatives to FEMR
-There is a python package called [PyHealth](https://pyhealth.readthedocs.io/en/latest/) for training Foundation Models on EHR. But Michael ran some benchmarking tests last year and it was painfully slow because it uses pandas dataframes under the hood. Maybe using [polars](https://pola.rs/) would speed up the package. Here are the preliminary results from [Michael's analysis](https://docs.google.com/document/d/1yzZWnx-f_lO2l_Ai2WdZ0SNHrjOdft-c3LkY60jb4s8/edit#heading=h.opihaup40t5n). 
+There is a python package called [PyHealth](https://pyhealth.readthedocs.io/en/latest/) for training Foundation Models on EHR. Michael ran some benchmarking tests last year and it was painfully slow because it uses pandas dataframes under the hood. Here are the preliminary results from [Michael's analysis](https://docs.google.com/document/d/1yzZWnx-f_lO2l_Ai2WdZ0SNHrjOdft-c3LkY60jb4s8/edit#heading=h.opihaup40t5n). 

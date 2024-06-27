@@ -76,5 +76,12 @@ Version 9:
 
 ## MERATIVE
 
+gs://motor_paper_backup/MOTOR_NERO/truven_v2/truven_extract_v2
+
+- Used for the MOTOR paper
 
 ## MIMIC-IV
+
+gs://extract_backups/femr_mimic_extract.tar.gz
+
+- Used for the MOTOR paper. Based on a MIMIC-IV OMOP ETL from Lawrence.

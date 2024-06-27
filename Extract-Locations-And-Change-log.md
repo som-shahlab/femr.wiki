@@ -55,6 +55,7 @@ Version 8:
 - New extract binary version (binary version 3), so requires latest CLMBR branch
 - No longer dropping short patients
 - [Carina] /share/pi/nigam/data/som-rit-phi-starr-prod.starr_omop_cdm5_deid_2023_02_08_extract_v8
+- [GCP] gs://michael-2/som-rit-phi-starr-prod.starr_omop_cdm5_deid_2023_02_08_extract_v8
 
 Version 9:
 - 6 more months of data
@@ -76,7 +77,7 @@ Version 9:
 
 ## MERATIVE
 
-gs://motor_paper_backup/MOTOR_NERO/truven_v2/truven_extract_v2
+- [GCP] gs://motor_paper_backup/MOTOR_NERO/truven_v2/truven_extract_v2
 
 - Used for the MOTOR paper
 
@@ -84,4 +85,4 @@ gs://motor_paper_backup/MOTOR_NERO/truven_v2/truven_extract_v2
 
 gs://extract_backups/femr_mimic_extract.tar.gz
 
-- Used for the MOTOR paper. Based on a MIMIC-IV OMOP ETL from Lawrence.
+- [GCP] Used for the MOTOR paper. Based on a MIMIC-IV OMOP ETL from Lawrence.

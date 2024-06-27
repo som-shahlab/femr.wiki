@@ -13,7 +13,7 @@ TYPE is the name of the extract (1pcent indication a 1% extract, lite indicates 
 Currently, we only have one set of extracts:
 starr_omop_cdm5_confidential_2024_03_08_extract and starr_omop_cdm5_confidential_lite_2024_03_24_extract which are our V1 MEDS extracts.
 
-# FEMR v1 Extract
+# FEMR v1 Extracts
 
 Version 2:
 - First functional version
